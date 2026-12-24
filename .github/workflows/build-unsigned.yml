@@ -19,10 +19,11 @@ permissions:
 
 jobs:
   build:
-    # macos-latest is the arm64 image (macos-26 at the time of writing). Plain
-    # macos-15 shares a smaller arm64 pool and jobs were cancelled before a
-    # runner was ever assigned.
-    runs-on: macos-15-intel
+    # macos-latest is the arm64 image (macos-26 at the time of writing).
+    # GitHub-hosted macOS runners are capacity-constrained (actions/runner-images#15291):
+    # a queued job is cancelled after ~15 minutes with zero steps. The
+    # rerun-unacquired.yml workflow re-runs such jobs automatically, bounded.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 
