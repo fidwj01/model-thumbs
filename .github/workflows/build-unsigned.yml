@@ -19,7 +19,10 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15 # arm64 runner; macOS 15 image, matching the target Macs
+    # macos-latest is the arm64 image (macos-26 at the time of writing). Plain
+    # macos-15 shares a smaller arm64 pool and jobs were cancelled before a
+    # runner was ever assigned.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 
